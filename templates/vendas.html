@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Vendas</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>📊 Registrar vendas de: {{ filme.nome }}</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            Informe o número de ingressos vendidos em cada dia
+        </p>
+
+        <form method="POST" class="vendas-form">
+            {% for d in range(dias) %}
+                <label>Dia {{ d+1 }}:</label>
+                <input type="number" name="dia{{ d }}" min="0" placeholder="0" required><br>
+            {% endfor %}
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="submit">📈 Gerar Relatório</button>
+            </div>
+        </form>
+
+        <div class="home-link">
+            <a href="/">⬅️ Voltar para início</a>
+        </div>
+    </div>
+</body>
+</html>
